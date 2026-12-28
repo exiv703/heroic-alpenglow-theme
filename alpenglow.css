@@ -1,0 +1,745 @@
+/*
+ * Alpenglow, a theme for Heroic Games Launcher 3.0 (made for 3.0.0-beta.3)
+ * https://github.com/exiv703/heroic-alpenglow
+ *
+ * Palette: night sky, pink clouds at dusk, turquoise stars.
+ *
+ * Keep the file name. Heroic turns it into the class on <body>,
+ * and every rule below depends on that class.
+ */
+
+body.alpenglow {
+  /* ===== Base palette (change colors only here) ===== */
+  --x-base: #0d111d;       /* darkest background, dialogs */
+  --x-bg: #131a2a;         /* library background */
+  --x-surface: #19213a;    /* sidebar, panels */
+  --x-raised: #222c49;     /* inputs, hover, cards */
+  --x-border: #2e3a5c;     /* dividers, borders */
+  --x-fg: #e7e9f3;         /* text */
+  --x-fg-dim: #9ca7c6;     /* secondary text */
+  --x-muted: #5f6a8f;      /* disabled text */
+  --x-accent: #f38ba8;     /* dusk pink, main accent */
+  --x-accent-2: #7ad7c8;   /* star turquoise, play and success */
+  --x-accent-3: #a99cf2;   /* lavender, links and info */
+  --x-danger: #ef6178;
+  --x-warning: #f5b97f;
+
+  /* Derived from the palette */
+  --x-accent-hover: color-mix(in oklab, var(--x-accent) 78%, white);
+  --x-accent-2-hover: color-mix(in oklab, var(--x-accent-2) 78%, white);
+  /* accent used as text: lightness is at least 0.75, so a dark pywal accent stays readable */
+  --x-accent-text: oklch(from var(--x-accent) max(l, 0.75) c h);
+  --x-accent-soft: color-mix(in oklab, var(--x-accent) 16%, transparent);
+  --x-glow: color-mix(in oklab, var(--x-accent) 35%, transparent);
+  --x-radius: 12px;
+
+  /* ===== Heroic's own variables (without these the default cyan leaks through) ===== */
+  --brand-primary: var(--x-accent-2);
+  --brand-primary-hover: var(--x-accent-2-hover);
+  --brand-secondary: var(--x-accent-3);
+  --brand-secondary-hover: color-mix(in oklab, var(--x-accent-3) 78%, white);
+  --brand-text-01: var(--x-fg);
+  --brand-text-02: var(--x-fg-dim);
+  --brand-text-03: var(--x-accent-2);
+  --brand-text-04: var(--x-accent-3);
+  --brand-text-05: var(--x-accent-3);
+  --neutral-01: var(--x-base);
+  --neutral-02: var(--x-surface);
+  --neutral-03: var(--x-raised);
+  --neutral-04: var(--x-border);
+  --neutral-05: var(--x-fg-dim);
+  --neutral-06: var(--x-fg);
+  --neutral-07: var(--x-fg);
+  --neutral-08: var(--x-fg);
+
+  /* ===== Text ===== */
+  --text-default: var(--x-fg);
+  --text-secondary: var(--x-fg-dim);
+  /* text on accent buttons: light or dark, depending on the accent */
+  --text-tertiary: oklch(from var(--x-accent) clamp(0.18, (0.66 - l) * 1000, 0.97) 0.02 h);
+  --text-quartenary: var(--x-muted);
+  --text-title: var(--x-fg);
+  --text-hover: oklch(from var(--x-accent-hover) max(l, 0.82) c h);
+  --text-gametitle: var(--x-fg);
+  --text-danger: var(--x-danger);
+  --text-log: var(--x-warning);
+  --text-warning: var(--x-warning);
+  --text-pause-cancel: var(--x-accent-2);
+
+  /* ===== Backgrounds ===== */
+  --background: var(--x-surface);
+  --background-darker: var(--x-base);
+  --background-darker-80: color-mix(in oklab, var(--x-base) 85%, transparent);
+  --background-lighter: var(--x-raised);
+  --background-secondary: var(--x-raised);
+  --background-hover: var(--x-raised);
+  --body-background: var(--x-bg);
+  --current-background: var(--body-background);
+  --gradient-body-background: radial-gradient(
+      120% 70% at 85% -10%,
+      color-mix(in oklab, var(--x-accent) 9%, transparent),
+      transparent 60%
+    )
+    fixed,
+    radial-gradient(
+      90% 60% at 10% 110%,
+      color-mix(in oklab, var(--x-accent-2) 6%, transparent),
+      transparent 60%
+    )
+    fixed,
+    var(--x-bg);
+  --input-background: var(--x-raised);
+  --search-bar-background: var(--x-surface);
+  --search-bar-border: var(--x-border);
+  --modal-background: var(--x-base);
+  --modal-border: color-mix(in oklab, var(--x-border) 70%, var(--x-fg-dim));
+  --modal-backdrop: color-mix(in oklab, var(--x-base) 80%, transparent);
+  --controller-hints-background: transparent;
+  --osk-background: var(--x-bg);
+  --osk-button-background: var(--x-raised);
+  --osk-button-border: var(--x-border);
+  --titlebar-color: var(--x-bg);
+  --titlebar-symbol-color: var(--x-accent-text);
+
+  /* ===== Sidebar ===== */
+  --navbar-background: var(--x-surface);
+  --navbar-accent: var(--x-fg-dim);
+  --navbar-inactive: var(--x-fg-dim);
+  --navbar-active: var(--x-accent-text);
+  --navbar-active-background: var(--x-accent-soft);
+  --divider: var(--x-border);
+
+  /* ===== Accents and buttons ===== */
+  --accent: var(--x-accent);
+  --accent-overlay: var(--x-accent-hover);
+  --primary: var(--x-accent);
+  --primary-hover: var(--x-accent-hover);
+  --primary-active: var(--x-accent);
+  --secondary: var(--x-accent-3);
+  --secondary-hover: color-mix(in oklab, var(--x-accent-3) 78%, white);
+  --link-highlight: var(--x-accent-3);
+  --button-stroke: var(--x-accent);
+  --primary-button: var(--x-accent);
+  --secondary-button: var(--x-accent);
+  --secondary-button-overlay: var(--x-accent-hover);
+  --tertiary-button: var(--x-warning);
+  --tertiary-button-overlay: color-mix(in oklab, var(--x-warning) 78%, white);
+  --success-button: var(--x-accent-2);
+  --play-button: var(--x-accent-2);
+  --install-button: var(--x-accent);
+  --install-button-hover: var(--x-accent-hover);
+  --download-button: var(--x-accent-3);
+  --download-button-overlay: var(--x-accent);
+  --cancel-button: var(--x-danger);
+  --cancel-button-overlay: color-mix(in oklab, var(--x-danger) 78%, white);
+  --stop-button: var(--x-danger);
+  --disabled-button: var(--x-raised);
+  --disabled-button-overlay: var(--x-muted);
+
+  /* ===== Icons ===== */
+  --action-icon: var(--x-fg-dim);
+  --action-icon-hover: var(--x-accent-text);
+  --action-icon-active: var(--x-accent-2);
+  --icon-disabled: var(--x-muted);
+  --icon-disabled-overlay: var(--x-fg-dim);
+  --icons-background: var(--x-surface);
+
+  /* ===== Statuses ===== */
+  --success: var(--x-accent-2);
+  --success-hover: var(--x-accent-2-hover);
+  --danger: var(--x-danger);
+  --danger-hover: color-mix(in oklab, var(--x-danger) 78%, white);
+  --warning: var(--x-warning);
+  --warning-hover: color-mix(in oklab, var(--x-warning) 78%, white);
+  --status-success: var(--x-accent-2);
+  --status-success-hover: var(--x-accent-2-hover);
+  --status-info: var(--x-accent-3);
+  --status-warning: var(--x-warning);
+  --status-danger: var(--x-danger);
+
+  --anticheat-denied: #b4505f;
+  --anticheat-broken: var(--x-danger);
+  --anticheat-running: var(--x-accent-3);
+  --anticheat-supported: var(--x-accent-2);
+  --anticheat-planned: var(--x-warning);
+  --anticheat-unknown: var(--x-muted);
+
+  /* ===== Game cards ===== */
+  --gamecard-title-color: color-mix(in oklab, var(--x-base) 85%, transparent);
+  --gradient-gamecard: linear-gradient(
+    180deg,
+    transparent 30%,
+    var(--gamecard-title-color) 100%
+  );
+
+  /* ===== Alphabet filter ===== */
+  --alphabet-filter-accent-color: var(--x-accent-text);
+  --alphabet-filter-accent-hover: oklch(from var(--x-accent-hover) max(l, 0.82) c h);
+
+  /* Optional: monospace font. Uncomment and set your own.
+  --primary-font-family: 'Maple Mono NF', monospace;
+  --secondary-font-family: 'Maple Mono NF', monospace;
+  */
+
+  background: var(--gradient-body-background);
+}
+
+/* ============ Beyond the variables ============ */
+
+/* Sidebar: navigation at the top, settings and icons at the bottom,
+   stars, glow and mountains in between, all in palette colors.
+   The data-tour selectors come from Heroic 3.0.0-beta.3. */
+/* height of the front mountains, shared by the sidebar and the page so the ridges meet */
+body.alpenglow .App {
+  --scene: 285px;
+}
+/* an active download pushes the bottom buttons up, so the mountains go up too */
+body.alpenglow .App:has(.Sidebar .currentDownload) {
+  --scene: 345px;
+}
+/* the collapsed sidebar has a taller stack of icons */
+body.alpenglow .App:has(.Sidebar.collapsed) {
+  --scene: 425px;
+}
+body.alpenglow .Sidebar {
+  --stars: radial-gradient(1.6px 1.6px at 18% 44%, var(--x-accent-2), transparent),
+    radial-gradient(1.2px 1.2px at 72% 47%, var(--x-fg), transparent),
+    radial-gradient(1.8px 1.8px at 84% 55%, var(--x-accent-2), transparent),
+    radial-gradient(1.2px 1.2px at 40% 52%, var(--x-fg-dim), transparent),
+    radial-gradient(1.3px 1.3px at 12% 59%, var(--x-fg), transparent),
+    radial-gradient(1.7px 1.7px at 57% 61%, var(--x-accent-2), transparent),
+    radial-gradient(1.1px 1.1px at 30% 64%, var(--x-fg-dim), transparent),
+    radial-gradient(1.2px 1.2px at 90% 41%, var(--x-fg-dim), transparent),
+    radial-gradient(1.2px 1.2px at 48% 42%, var(--x-fg), transparent),
+    radial-gradient(1.2px 1.2px at 76% 65%, var(--x-fg), transparent);
+  border-inline-end: 1px solid var(--x-border);
+  background: var(--stars),
+    radial-gradient(
+      130% 280px at 60% calc(100% - var(--scene) + 10px),
+      color-mix(in oklab, var(--x-accent) 34%, transparent),
+      transparent
+    ),
+    linear-gradient(
+      var(--x-surface) 0 25%,
+      var(--x-bg) 55%,
+      color-mix(in oklab, var(--x-accent) 10%, var(--x-bg)) calc(100% - var(--scene) + 10px)
+    );
+}
+
+body.alpenglow .Sidebar::before,
+body.alpenglow .Sidebar::after {
+  content: '';
+  position: absolute;
+  inset: auto -1px 0;
+  z-index: -1;
+  pointer-events: none;
+  mask-size: 100% 100%;
+}
+body.alpenglow .Sidebar::before {
+  height: calc(var(--scene) + 70px);
+  background: color-mix(in oklab, var(--x-accent) 24%, var(--x-bg));
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 340' preserveAspectRatio='none'%3E%3Cpath d='M0 70L28 42 46 58 84 12 108 44 124 32 160 74 190 40 214 60 240 34V340H0z'/%3E%3C/svg%3E");
+}
+body.alpenglow .Sidebar::after {
+  height: var(--scene);
+  background: linear-gradient(var(--x-surface), var(--x-base) 60%);
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 280' preserveAspectRatio='none'%3E%3Cpath d='M0 26L30 44 62 18 96 46 134 22 170 50 206 20 240 42V280H0z'/%3E%3C/svg%3E");
+}
+
+/* no room for the landscape in a short window, only the gradient stays */
+@media (max-height: 780px) {
+  body.alpenglow .Sidebar {
+    background: linear-gradient(var(--x-surface), var(--x-base));
+  }
+  body.alpenglow .Sidebar::before,
+  body.alpenglow .Sidebar::after {
+    display: none;
+  }
+}
+
+/* Logo */
+body.alpenglow .Sidebar .Sidebar__brand {
+  padding: 26px 0 18px;
+  background: radial-gradient(
+    closest-side at 50% 46%,
+    color-mix(in oklab, var(--x-accent) 26%, transparent),
+    transparent
+  );
+}
+body.alpenglow .Sidebar:not(.collapsed) .heroicIcon {
+  width: 62px;
+  height: 62px;
+}
+body.alpenglow .Sidebar .heroicIcon .heroicLogo__mark {
+  fill: var(--x-fg);
+}
+body.alpenglow .Sidebar:not(.collapsed) .Sidebar__brand::after {
+  content: 'HEROIC';
+  margin-top: 10px;
+  padding-inline-start: 0.34em;
+  font: 600 13px/1 var(--primary-font-family);
+  letter-spacing: 0.34em;
+  color: var(--x-fg-dim);
+}
+
+/* Layout: 5 items, free space, 2 items, divider, icon row */
+body.alpenglow .Sidebar .SidebarLinks {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(5, auto) 1fr repeat(4, auto);
+  padding: 12px;
+}
+body.alpenglow .Sidebar .SidebarLinks > * {
+  grid-column: 1 / -1;
+}
+body.alpenglow .Sidebar [data-tour='sidebar-library'] { grid-row: 1; }
+body.alpenglow .Sidebar [data-tour='sidebar-stores'] { grid-row: 2; }
+body.alpenglow .Sidebar [data-tour='sidebar-discounts'] { grid-row: 3; }
+body.alpenglow .Sidebar [data-tour='sidebar-downloads'] { grid-row: 4; }
+body.alpenglow .Sidebar [data-tour='sidebar-wine'] { grid-row: 5; }
+body.alpenglow .Sidebar [data-tour='sidebar-accessibility'] { grid-row: 7; }
+body.alpenglow .Sidebar [data-tour='sidebar-settings'] { grid-row: 8; }
+
+/* the General label is hidden, the Community label becomes the divider */
+body.alpenglow .Sidebar .Sidebar__sectionLabel {
+  display: block;
+  height: 0;
+  padding: 0;
+  overflow: hidden;
+  font-size: 0;
+}
+body.alpenglow .Sidebar [data-tour='sidebar-general-label'] { grid-row: 1; }
+body.alpenglow .Sidebar [data-tour='sidebar-community-label'] {
+  grid-row: 9;
+  height: 1px;
+  margin: 10px 4px;
+  background: var(--x-border);
+}
+
+/* Buttons */
+body.alpenglow .Sidebar .Sidebar__item {
+  width: 100%;
+  margin: 2px 0;
+  padding: 11px 12px;
+  gap: 14px;
+  border-radius: 12px;
+  transition: background-color 150ms, color 150ms;
+}
+body.alpenglow .Sidebar .Sidebar__item:hover {
+  background-color: color-mix(in oklab, var(--x-raised) 70%, transparent);
+  color: var(--x-fg);
+}
+body.alpenglow .Sidebar .Sidebar__item.active:not(.SidebarLinks__subItem) {
+  background-color: var(--x-accent-soft);
+  color: var(--x-fg);
+}
+body.alpenglow .Sidebar .Sidebar__item.active:not(.SidebarLinks__subItem) .Sidebar__itemIcon {
+  color: var(--x-accent-text);
+}
+
+/* Icon row: Documentation, Discord, Support, Quit */
+body.alpenglow .Sidebar:not(.collapsed) [data-tour='sidebar-docs'] { grid-area: 10 / 1; }
+body.alpenglow .Sidebar:not(.collapsed) [data-tour='sidebar-quit'] { grid-area: 10 / 4; }
+body.alpenglow .Sidebar:not(.collapsed) [data-tour='sidebar-community'] {
+  grid-area: 10 / 2 / auto / span 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+body.alpenglow .Sidebar:not(.collapsed) .Sidebar__item:is(
+  [data-tour='sidebar-docs'],
+  [data-tour='sidebar-discord'],
+  [data-tour='sidebar-support'],
+  [data-tour='sidebar-quit']
+) {
+  position: relative;
+  justify-content: center;
+  padding: 11px 0;
+}
+/* label shown as a tooltip */
+body.alpenglow .Sidebar:not(.collapsed) :is(
+  [data-tour='sidebar-docs'],
+  [data-tour='sidebar-discord'],
+  [data-tour='sidebar-support'],
+  [data-tour='sidebar-quit']
+) > span {
+  position: absolute;
+  bottom: calc(100% + 3px);
+  left: 50%;
+  translate: -50% 0;
+  z-index: 5;
+  padding: 4px 9px;
+  border: 1px solid var(--x-border);
+  border-radius: 7px;
+  background: var(--x-base);
+  color: var(--x-fg);
+  font-size: 12px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 120ms ease;
+}
+body.alpenglow .Sidebar:not(.collapsed) [data-tour='sidebar-docs'] > span { left: 0; translate: none; }
+body.alpenglow .Sidebar:not(.collapsed) [data-tour='sidebar-quit'] > span { left: auto; right: 0; translate: none; }
+body.alpenglow .Sidebar:not(.collapsed) .Sidebar__item:is(:hover, :focus-visible) > span {
+  opacity: 1;
+}
+
+/* Version */
+body.alpenglow .Sidebar .heroicVersionWrapper {
+  margin-block: 0 12px;
+  opacity: 0.65;
+  transition: opacity 150ms;
+}
+body.alpenglow .Sidebar .heroicVersionWrapper:hover {
+  opacity: 1;
+}
+
+/* Collapsed: icons stacked in one column */
+body.alpenglow .Sidebar.collapsed::before,
+body.alpenglow .Sidebar.collapsed::after {
+  mask-size: 240px 100%;
+  mask-position: 100% 0; /* the right end of the ridge always meets the page */
+}
+body.alpenglow .Sidebar.collapsed .Sidebar__brand {
+  padding: 16px 0 10px;
+}
+body.alpenglow .Sidebar.collapsed .SidebarLinks {
+  grid-template-rows: repeat(5, auto) 1fr repeat(6, auto);
+  padding: 8px 6px;
+}
+body.alpenglow .Sidebar.collapsed .Sidebar__item {
+  padding: 10px 0;
+}
+body.alpenglow .Sidebar.collapsed [data-tour='sidebar-docs'] { grid-row: 10; }
+body.alpenglow .Sidebar.collapsed [data-tour='sidebar-community'] { grid-row: 11; }
+body.alpenglow .Sidebar.collapsed [data-tour='sidebar-quit'] { grid-row: 12; }
+
+/* Page background: contour lines above mountains. Everywhere except the game
+   page (it has its own artwork) and console mode. */
+body.alpenglow .App:not(.consoleMode, :has(.gameConfigContainer)) {
+  --page-bg: radial-gradient(
+      680px 290px at 240px calc(100% - var(--scene) + 10px),
+      color-mix(in oklab, var(--x-accent) 28%, transparent),
+      transparent
+    )
+    fixed,
+    radial-gradient(
+      75% 420px at 55% calc(100% - var(--scene) + 10px),
+      color-mix(in oklab, var(--x-accent) 26%, transparent),
+      transparent
+    )
+    fixed,
+    var(--gradient-body-background);
+  --lines-from: 150px; /* no lines above this point, the sticky bars are there */
+  --lines-to: calc(100% - var(--scene) - 15px);
+  isolation: isolate;
+  background: var(--page-bg);
+}
+body.alpenglow .App:not(.consoleMode, :has(.gameConfigContainer)):has(.Settings) {
+  --lines-from: 230px;
+}
+body.alpenglow .App:not(.consoleMode, :has(.gameConfigContainer)) .content.content {
+  background: none;
+}
+body.alpenglow .App:not(.consoleMode, :has(.gameConfigContainer)) .libraryStickyTop {
+  background: var(--page-bg);
+}
+
+body.alpenglow .App:not(.consoleMode, :has(.gameConfigContainer))::before,
+body.alpenglow .App:not(.consoleMode, :has(.gameConfigContainer)) .content::after,
+body.alpenglow .App:not(.consoleMode, :has(.gameConfigContainer)) .content::before {
+  content: '';
+  position: fixed;
+  inset: auto 0 0;
+  z-index: -2;
+  pointer-events: none;
+}
+/* contour lines */
+body.alpenglow .App:not(.consoleMode, :has(.gameConfigContainer))::before {
+  inset: 0;
+  opacity: 0.42;
+  background: linear-gradient(120deg, var(--x-accent-3), var(--x-accent) 60%, var(--x-accent-2));
+  mask-image: linear-gradient(
+      transparent var(--lines-from),
+      #000 calc(var(--lines-from) + 150px),
+      #000 calc(var(--lines-to) - 290px),
+      transparent var(--lines-to)
+    ),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2048 1152' %3E%3Cg fill='none' stroke='%23000'%3E%3Cpath d='M1568 136q-16-4-24 4-8 7-12 22-4 14-2 30 1 16 4 24 3 8 10 16 8 8 19 8 11 0 20-8 9-8 13-16 4-8 5-24 1-16-1-24-3-8-10-18-6-9-22-14zM1424 766q-16 2-24 6-8 3-16 8-8 5-16 12-9 8-16 16-8 8-16 21-8 13-12 24-5 11-8 27-4 16-2 32 1 16 8 31 6 15 13 24 7 9 16 16 9 7 17 11 8 5 24 8 16 4 32 0 16-3 24-8 8-5 16-13 8-8 16-20 8-12 12-23 5-10 8-22 4-13 6-24 1-12 0-28 0-16-2-24-1-8-7-24-6-16-12-24-6-8-17-16-10-8-19-10-9-3-25 0zM1552 94q-16 2-24 10-8 7-12 16-4 8-8 22-4 15-4 24-1 10 0 23 0 13 2 24 2 11 8 26 6 15 14 24 7 9 16 13 8 5 24 2 16-3 24-10 8-6 16-17 7-11 10-19 3-8 6-24 4-16 2-32-2-16-6-28-4-11-12-22-8-12-16-18-8-7-16-11-8-4-24-3zM1448 736q-8 0-16 1-8 1-24 7-16 6-24 11-8 5-16 11-8 6-16 14-8 7-16 17-8 10-16 23-8 12-12 20-4 8-8 21-4 13-6 24-2 11-1 27 1 16 3 24 2 8 9 22 7 14 15 24 8 9 16 16 8 7 16 12 8 5 18 10 9 4 24 8 14 3 30 1 16-2 24-6 8-4 16-11 8-6 16-16 8-9 16-22 8-14 12-22 3-8 8-22 4-14 6-24 2-10 3-26 1-16-1-32-1-16-2-24-2-8-8-24-6-16-11-24-5-8-12-16-7-8-21-16-14-7-22-8zM1552 62q-16-2-24 2-8 4-16 13-8 9-14 22-5 13-8 24-2 11-4 24-1 13-1 29 0 16 1 30 2 13 4 24 3 10 8 26 6 15 12 24 5 8 12 16 8 8 19 12 11 5 27 2 16-4 24-10 8-6 16-15 8-9 14-19 6-10 10-18 4-8 8-24 5-16 6-32 0-16-3-32-3-16-7-26-4-9-12-22-8-12-16-20-8-9-16-15-8-6-16-10-8-4-24-5zM1424 714q-16 5-24 9-8 4-16 9-8 5-18 12-10 8-19 16-9 8-16 16-7 8-13 16-7 8-14 20-8 13-13 24-5 12-8 20-3 8-6 24-3 16-3 32 0 16 3 28 3 12 9 24 5 12 11 20 6 8 13 16 8 8 18 16 11 8 22 14 10 7 18 11 8 4 24 9 16 5 32 4 16 0 30-7 15-7 24-15 8-8 14-16 6-8 11-16 5-8 11-20 6-12 11-24 5-12 8-23 3-11 5-24 3-13 4-29 1-16 0-32-1-16-4-28-2-13-6-24-3-12-8-22-4-11-12-24-8-12-16-20-8-8-16-12-8-4-24-6-16-2-32 2zM848 1016q-16 3-24 10-8 7-13 18-5 12-3 28 2 16 6 24 4 8 11 16 7 8 19 16 11 8 24 12 12 4 28 3 16-1 24-6 8-5 14-19 7-14 4-30-2-16-6-24-4-9-12-18-8-10-16-16-8-7-24-12-16-6-32-2zM1536 29q-16 0-24 5-8 5-16 18-8 12-11 20-3 8-7 24-4 16-5 24-1 8-3 24-1 16 0 32 0 16 1 28 1 13 3 24 2 12 6 28 5 16 8 24 3 8 10 20 6 11 14 20 8 10 16 15 8 5 24 5 16 1 24-3 8-4 16-11 9-6 17-14 8-8 15-18 8-11 15-24 7-14 11-22 3-8 6-24 4-16 5-32 1-16-1-32-3-16-8-28-4-13-10-24-7-12-13-20-6-8-13-16-8-8-18-16-9-8-20-14-10-6-18-10-8-3-24-3zM1456 685q-16 0-24 3-8 2-23 9-15 7-24 13-9 5-17 10-8 6-16 12-8 7-16 15-8 8-16 17-8 9-16 20-8 10-14 21-7 11-12 19-4 8-9 22-5 13-8 24-3 10-5 26-2 16 0 32 2 16 5 26 3 10 11 24 7 14 14 22 7 8 16 16 8 8 17 15 9 7 17 13 8 5 16 10 8 4 23 11 15 7 24 10 9 3 25 5 16 3 32-2 16-5 24-12 8-8 15-17 7-9 12-17 5-8 9-16 5-8 12-24 7-16 10-24 3-8 8-24 5-16 7-24 2-8 3-24 2-16 2-32 0-16-2-32-1-16-3-24-2-8-7-24-4-16-7-24-3-8-11-23-8-15-16-24-7-9-16-15-8-7-16-10-8-3-24-3zM848 972q-16 1-24 4-8 3-18 10-9 6-16 14-8 8-15 24-7 15-8 24-1 8 0 18 1 10 6 24 5 14 11 22 5 8 12 16 7 8 16 16 10 8 23 16 13 7 21 10 8 3 24 6 16 4 32 2 16-2 24-6 9-4 18-12 9-8 16-22 6-13 8-24 1-10 0-22-2-12-6-24-4-12-8-20-5-8-12-18-8-10-16-18-8-8-16-14-8-7-22-14-13-8-24-11-10-3-26-1zM813 0q19 10 27 14 8 3 24 8 16 5 32 7 16 2 32 0 16-2 30-7 13-6 24-14 10-8 10-8M1449 0q0 32-1 48-1 16-2 32-1 16-2 32-1 16-2 32 0 16 0 32 1 16 2 32 2 16 4 32 2 16 5 30 3 13 6 24 3 10 8 24 5 14 9 24 5 10 10 18 5 8 12 17 6 9 14 16 9 7 24 9 16 2 24-1 8-3 18-10 9-7 18-15 8-8 16-16 7-8 14-16 6-9 14-21 8-12 14-23 7-12 11-20 4-8 9-22 6-15 8-24 3-10 6-26 2-16 2-32-1-16-4-32-3-16-6-24-2-8-9-22-7-15-13-24-6-10-12-18-5-8-12-16-7-8-14-16-8-8-25-24M448 397q-16 1-24 6-8 5-12 17-4 12 0 20 4 9 16 16 12 8 24 10 12 1 20 0 9-2 20-10 10-8 9-24-1-16-11-24-10-7-18-10-8-2-24-1zM1006 1184q10-16 14-24 4-8 8-24 5-16 6-32 0-16-3-32-3-16-7-24-3-8-10-20-6-11-14-22-8-12-16-21-7-9-14-17-8-8-16-16-9-8-18-16-8-7-16-12-8-6-16-10-8-5-24-10-16-4-32-2-16 1-28 6-12 4-24 10-12 7-20 13-8 6-16 13-8 8-16 16-8 9-16 20-7 12-11 20-4 8-7 24-4 16-3 32 1 16 6 32 5 16 9 24 5 8 10 16 6 8 13 16 7 8 15 16 9 8 29 24M1577 1184q-16-16-23-24-7-8-12-20-6-13-7-24-1-12 0-21 1-9 5-24 4-15 8-27 4-13 8-24 4-12 8-24 4-11 8-24 4-12 8-28 4-16 5-24 1-8 3-24 1-16 1-32 0-16-1-32-2-16-4-24-1-8-4-24-4-16-8-30-4-13-8-24-3-10-8-22-4-11-10-24-6-12-11-20-5-8-11-16-7-8-21-16-14-8-23-8-8 0-16 2-8 1-22 8-14 6-24 12-10 5-18 10-8 5-16 10-8 6-19 14-11 8-21 16-9 8-18 16-8 8-16 16-8 8-14 16-7 8-14 16-6 8-12 17-6 9-14 23-8 14-12 23-5 9-8 17-4 9-9 24-5 16-7 32-3 16-4 24 0 8 0 16 1 8 5 24 4 16 8 24 4 8 11 18 8 11 16 19 8 8 16 15 8 7 16 14 9 6 20 14 12 8 24 16 12 8 20 13 8 5 16 11 8 5 16 10 9 6 20 14 10 8 18 16 8 8 13 16 5 8 12 24M777 0q23 15 31 20 8 4 16 8 8 4 24 10 16 7 24 9 8 2 24 4 16 2 32 1 16-1 24-3 8-2 22-9 14-8 24-16 10-8 23-24M1424 0q4 16 5 32 1 16 1 32 1 16 0 32 0 16 0 32 0 16 0 32 0 16 1 32 1 16 3 32 1 16 3 32 2 16 4 24 2 8 6 24 4 16 7 25 2 9 8 24 5 15 8 23 4 8 11 22 7 13 15 24 7 10 16 17 8 7 16 9 8 1 16-2 8-3 16-9 8-6 16-13 9-8 16-16 8-8 16-18 8-9 16-20 8-10 16-22 8-12 13-20 5-8 9-16 5-8 12-22 6-13 10-24 5-10 8-22 4-11 6-24 3-12 4-28 2-16 0-32-1-16-4-26-2-11-7-24-5-14-9-22-3-8-10-21-8-13-16-24-7-11-14-19-6-8-20-24M448 366q-16-1-24 0-8 2-24 10-15 8-21 16-6 8-9 16-2 8-2 16 1 8 8 22 8 14 16 21 8 7 16 12 8 5 24 10 16 5 32 5 16 0 32-5 16-5 24-10 8-5 16-14 8-9 12-21 3-12 0-22-4-11-12-20-8-9-16-14-8-6-24-12-16-7-24-8-8-2-24-2zM1032 1184q9-16 15-32 6-16 8-24 2-8 4-24 2-16 0-32-2-16-5-24-2-8-8-20-6-13-14-24-8-12-14-20-7-8-14-16-7-8-14-16-8-8-16-16-7-8-15-16-8-8-17-16-9-8-20-16-10-7-18-12-8-4-22-8-15-4-21-4-6 0-17 2-12 2-26 8-13 6-24 12-10 7-18 12-8 6-16 12-8 7-16 14-8 7-16 15-8 8-16 19-8 10-15 22-7 12-11 20-3 8-6 24-3 16-2 32 2 16 6 29 4 13 10 24 5 11 10 19 6 8 12 16 7 8 14 16 8 8 26 24M1608 1184q-14-16-20-24-6-8-13-22-7-13-9-24-3-10-3-26 0-16 3-28 2-12 5-24 3-12 8-28 5-16 7-24 3-8 7-24 4-16 5-24 2-8 4-24 2-16 2-32 1-16 0-32-1-16-2-26-2-11-4-24-3-14-7-30-4-16-6-24-2-8-7-24-5-16-8-24-2-8-8-24-6-16-10-24-3-8-10-22-6-13-14-24-8-10-16-16-8-5-24-2-16 2-24 6-8 4-18 11-11 7-22 15-12 8-22 15-10 7-18 13-8 6-16 12-8 6-16 12-8 7-16 14-8 7-16 14-8 8-16 16-8 8-16 17-8 9-16 19-8 11-16 23-8 12-13 21-5 8-9 16-5 8-12 22-6 14-10 24-4 10-8 24-4 13-6 24-3 10-4 26-1 16 2 32 3 16 6 24 3 8 8 16 6 8 14 17 8 9 16 16 8 7 18 15 10 8 22 16 11 8 22 15 10 7 18 12 8 5 16 11 8 5 17 12 9 6 19 14 9 8 18 16 8 8 14 16 6 8 15 24M745 0q21 16 30 22 9 6 17 11 8 5 18 10 9 5 24 11 14 7 22 10 8 3 24 6 16 4 32 5 16 1 32-1 16-3 24-6 9-4 22-12 13-8 22-16 9-8 16-16 6-8 18-24M1403 0q5 16 8 32 3 16 4 32 1 16 1 32 1 16 1 32 0 16 1 32 0 16 1 32 1 16 2 32 1 16 2 24 1 8 3 24 3 16 6 32 3 16 6 26 2 10 6 24 4 14 8 27 4 13 8 24 3 11 8 25 4 15 6 24 3 10 5 26 2 16-3 32-4 15-9 24-5 8-11 16-7 8-14 16-8 8-16 16-9 8-18 16-9 8-18 16-10 8-20 16-10 8-18 14-8 7-16 14-8 7-16 14-8 7-16 15-8 8-16 17-8 8-16 18-8 9-15 18-7 10-13 18-5 8-10 16-6 8-12 18-6 11-13 24-7 14-11 22-4 8-9 20-5 13-9 24-5 12-8 26-4 15-6 24-2 10-2 26 0 16 2 24 2 8 10 20 8 12 16 20 8 7 16 13 8 6 18 13 9 6 22 14 12 8 22 14 10 6 18 11 8 5 16 10 8 5 19 13 11 8 21 16 11 8 20 16 8 8 14 16 7 8 17 24M400 348q-16 4-24 8-8 5-16 12-8 8-14 20-7 12-6 28 0 16 6 28 6 13 14 22 8 9 16 16 8 6 16 11 8 5 24 11 16 6 24 8 8 2 24 2 16 1 26 0 10-2 24-6 14-5 22-9 8-4 18-11 11-8 18-16 8-8 14-24 5-16-2-32-6-16-14-24-8-8-17-14-9-6-17-10-8-5-22-10-13-6-24-9-10-3-26-5-16-2-32-2-16 1-32 6zM1055 1184q8-16 13-26 4-11 8-24 5-14 8-28 4-15 6-24 1-10 1-26 0-16-3-24-2-8-9-20-7-12-15-22-8-9-16-18-8-8-16-16-8-8-16-16-8-9-16-17-8-8-16-17-8-8-16-16-8-8-16-16-8-8-16-15-8-7-16-13-8-7-16-12-8-4-24-8-16-3-32 0-16 4-24 8-8 4-16 9-8 5-19 13-11 8-21 16-10 8-20 16-10 8-19 16-9 8-17 16-8 8-16 16-7 8-13 16-6 8-11 16-5 8-10 20-6 12-9 24-3 12-3 28-1 16 2 32 4 16 7 24 3 8 8 17 5 9 13 21 8 11 16 20 8 9 16 17 8 8 13 13M1633 1184q-12-16-17-24-6-8-11-16-5-9-11-24-5-16-6-32-1-16 1-32 2-16 6-32 4-16 6-24 2-8 6-24 4-16 7-28 2-11 4-24 2-12 2-28 1-16 0-32 0-16-2-32-2-16-4-24-1-8-4-24-4-16-7-29-3-13-6-24-3-11-7-27-5-16-7-24-2-8-7-24-5-16-7-24-2-8-7-24-4-16-7-29-3-13-5-24-2-11 0-27 2-16 4-24 3-8 8-17 6-9 14-21 8-13 16-24 7-10 12-18 6-8 12-16 5-8 10-16 6-8 14-20 8-12 16-24 7-12 12-20 4-8 8-16 4-8 12-24 7-16 10-24 3-8 8-24 5-16 6-24 2-8 4-24 1-16 0-32-2-16-4-24-1-8-6-24-4-16-8-24-3-8-10-22-8-15-14-24-6-10-12-18-5-8-16-24M713 0q20 16 29 23 10 7 18 13 8 5 16 10 8 5 20 12 11 6 24 12 12 7 20 10 8 4 24 9 16 5 24 7 8 2 24 3 16 1 30-1 14-2 24-5 10-3 20-8 9-5 20-13 11-8 19-16 8-8 15-16 6-8 12-16 6-8 16-24M1384 0q8 22 11 35 3 13 5 29 2 16 3 32 1 16 1 32 1 16 2 32 0 16 1 32 1 16 1 24 1 8 2 24 2 16 4 32 1 16 4 32 3 16 4 25 2 9 5 24 3 15 7 31 4 16 6 24 1 8 4 24 2 16 3 32 1 16-2 32-3 16-7 24-3 8-8 18-6 9-14 20-8 10-16 19-8 9-16 17-8 8-16 15-8 7-16 14-8 7-16 14-8 7-16 15-8 7-16 14-8 8-16 16-8 8-16 17-8 9-16 19-8 10-16 20-8 11-14 20-7 10-12 18-5 8-10 16-5 8-12 21-8 13-14 24-6 11-10 19-5 8-10 19-6 11-14 24-7 13-13 21-6 8-17 16-10 8-18 8-8 0-16-2-8-3-17-8-9-6-19-14-11-8-20-16-9-8-18-16-8-8-16-16-7-8-14-16-8-8-16-16-7-8-14-16-8-8-16-16-9-8-20-16-10-8-20-12-10-5-26-4-16 2-24 6-8 4-18 11-9 7-18 15-10 8-20 16-9 8-18 16-9 8-18 16-9 8-18 16-10 8-18 15-8 7-16 15-8 7-16 15-8 8-16 17-8 9-14 18-7 8-12 16-4 8-9 21-5 13-7 24-2 11-2 27 0 16 2 28 2 11 6 24 5 12 9 20 4 8 11 20 8 11 16 20 8 10 16 18 8 8 14 14M384 326q-16 4-24 8-8 4-17 11-9 7-16 16-7 9-12 24-5 15-3 31 2 16 6 24 3 8 10 18 8 11 16 20 8 8 16 14 8 6 20 13 12 7 24 12 12 5 22 8 11 3 24 5 14 2 30 2 16-1 24-2 9-2 24-7 16-5 24-8 8-3 22-11 13-8 24-16 10-8 18-16 7-8 12-16 6-8 6-24 1-16-4-24-6-9-14-16-8-8-19-16-11-8-24-15-13-7-21-11-8-3-22-8-14-6-24-9-10-3-26-7-16-3-32-4-16-2-32-1-16 1-32 5zM1077 1184q11-23 17-36 6-12 10-20 3-8 10-22 6-13 14-24 7-10 16-16 8-7 24-6 16 0 32 6 16 5 24 8 8 4 18 9 10 5 24 13 14 7 22 12 8 5 16 10 8 5 16 12 9 6 18 14 10 8 18 16 7 8 19 24M1656 1184q-10-16-17-27-7-11-13-24-7-13-10-21-2-8-4-24-2-16 0-32 1-16 2-24 2-8 6-24 4-16 8-32 3-16 4-24 2-8 4-24 2-16 2-32 1-16 0-32-1-16-4-32-2-15-4-24-1-8-4-24-4-16-7-28-3-11-6-24-3-12-7-28-4-16-6-24-2-8-6-24-4-16-7-32-3-15-5-24-1-8-2-24-2-16-1-32 1-16 3-24 2-9 7-24 5-16 9-24 4-8 11-20 7-13 13-24 7-12 12-20 5-8 10-16 4-8 12-21 8-13 14-24 6-11 10-19 5-8 10-19 6-11 12-24 6-13 9-21 3-8 7-24 5-16 8-28 2-13 3-24 1-12 0-28-1-16-3-24-1-8-5-24-4-16-7-24-3-8-10-24-8-16-12-24-5-8-10-16-5-8-15-24M643 0q21 16 32 24 11 8 20 14 9 7 17 13 8 6 16 11 8 6 16 12 9 6 20 14 12 8 24 16 12 8 20 14 8 5 16 10 8 4 20 10 12 6 24 10 12 5 28 8 16 3 32 2 16-1 32-6 16-5 24-9 8-4 16-9 8-6 18-14 9-8 17-16 8-8 15-16 7-8 14-18 8-11 16-23 8-12 14-21 6-10 16-26M1345 0q15 27 19 38 4 10 8 26 3 16 4 24 1 8 2 24 2 16 3 32 1 16 1 32 1 16 2 32 1 16 2 32 0 16 2 32 1 16 2 32 2 16 3 24 1 8 3 24 1 16 3 32 2 16 3 32 1 16 0 32-1 16-4 32-3 16-6 24-3 8-10 20-6 13-14 24-8 12-15 20-7 8-15 16-8 8-16 16-9 8-18 16-8 8-16 16-8 7-16 15-8 8-16 17-8 8-15 16-7 8-13 16-7 8-13 16-6 8-12 16-6 8-13 17-6 9-14 20-8 11-16 21-8 10-16 19-8 9-16 16-8 7-16 12-8 5-24 7-16 3-30-2-14-6-24-13-10-7-18-15-8-9-15-18-7-8-13-16-6-8-11-16-5-8-11-20-6-11-12-24-5-12-8-21-2-9-5-24-3-15-3-31 1-16 4-30 2-13 4-24 3-10 8-26 5-16 7-24 2-8 4-24 2-16 0-32-2-16-5-24-3-8-10-19-6-11-14-21-8-10-16-18-8-9-16-16-8-8-16-14-8-7-16-12-8-6-24-12-16-7-24-8-8-2-24-3-16-1-32 0-16 1-27 2-11 1-24 2-13 1-29 1-16-1-24-2-8-1-24-4-16-4-31-8-15-4-24-6-9-3-25-8-16-5-24-8-8-2-24-6-16-5-24-7-8-2-24-5-16-4-32-6-16-2-32-4-16-1-32-1-16 0-32 1-16 2-32 7-16 5-24 12-8 7-14 17-5 10-8 18-2 8-4 24-3 16-2 32 1 16 3 24 2 8 9 24 7 16 12 24 6 8 14 16 7 8 16 16 8 8 18 16 11 8 20 14 8 5 16 10 8 4 21 10 13 6 24 10 11 4 27 8 16 4 24 5 8 1 24 1 16 1 32 0 15-2 24-4 8-1 24-5 16-4 24-7 8-2 24-7 16-5 28-8 11-3 24-5 12-3 28-2 16 0 25 2 9 2 24 10 15 7 23 14 8 7 16 16 7 10 12 18 4 8 8 20 4 12 6 24 2 12 1 28-1 16-3 24-2 8-8 24-6 16-10 24-4 8-9 17-5 9-13 21-8 11-16 22-8 10-16 18-8 9-16 17-8 8-16 15-8 8-16 14-8 7-16 14-8 6-16 12-8 7-16 14-8 6-16 13-8 7-16 15-8 8-16 18-8 10-16 24-7 14-10 22-3 8-5 24-2 16-1 32 1 16 4 32 4 16 6 24 3 8 8 19 6 11 14 23 8 12 16 21 7 9 16 17 8 8 8 8M160 126q-16 0-24 1-8 1-24 7-16 7-24 15-8 8-9 17-1 10 4 18 5 8 15 16 10 8 20 13 10 5 18 8 8 3 24 6 16 3 32 1 16-1 24-6 8-5 13-18 5-12 2-28-3-16-9-24-7-8-18-14-12-7-20-9-8-2-24-3zM1120 1184q10-16 16-24 7-8 16-16 8-8 20-14 12-7 20-8 8-2 16-2 8 0 24 4 16 3 26 8 10 4 24 12 14 8 22 14 8 6 16 14 8 7 13 12M1701 1184q-8-16-15-30-6-15-10-24-3-10-7-26-4-16-5-24-1-8 0-20 0-11 2-24 1-12 4-28 4-16 6-32 3-16 4-24 1-8 2-24 0-16-1-28-1-13-3-24-1-12-4-28-4-16-7-28-3-12-6-24-3-12-7-28-5-16-8-24-2-8-6-24-4-16-6-25-2-9-5-24-3-15-6-31-3-16-5-32-1-16-1-32 0-16 1-32 2-16 6-32 3-16 6-24 3-8 9-24 6-16 9-24 4-8 10-20 6-11 12-24 7-12 11-20 4-8 9-18 6-11 13-24 7-14 11-22 4-8 9-19 5-11 11-24 5-13 8-21 2-8 6-24 5-16 7-32 2-16 2-32 0-16-3-32-2-16-6-30-4-14-8-24-3-10-8-21-4-11-10-24-6-13-13-29M599 0q22 16 31 22 10 7 18 12 8 5 16 10 8 6 18 13 10 7 21 15 11 8 21 16 11 8 20 14 8 7 16 14 8 7 16 14 8 7 16 14 8 7 16 14 8 8 16 16 8 7 16 14 8 7 17 14 9 6 24 11 15 5 31 1 16-3 24-6 8-4 19-10 11-6 24-14 13-8 21-14 8-7 16-14 8-7 16-16 8-8 16-18 8-9 14-18 7-8 12-16 6-8 12-16 5-8 12-18 6-11 14-24 8-13 20-30M1325 0q11 16 15 24 5 8 11 24 6 16 8 24 2 8 5 24 2 16 4 32 1 16 2 32 0 16 1 32 1 16 1 32 1 16 2 32 0 16 1 31 1 15 1 24 1 9 2 25 1 16 2 32 1 16 2 32 1 16 0 32-1 16-4 32-2 15-4 24-3 8-8 20-6 12-14 24-7 12-14 20-7 8-14 16-8 8-16 16-8 8-16 16-9 8-18 16-8 8-16 16-9 8-16 16-8 8-15 16-7 8-13 16-7 8-13 16-6 8-12 16-6 8-13 18-8 9-16 18-8 10-16 18-8 8-16 14-8 7-24 14-15 6-20 6-6 0-17-3-11-3-19-8-8-5-16-13-9-8-16-18-8-11-15-24-7-14-10-22-3-8-7-24-3-16-2-32 0-16 3-32 3-16 5-24 2-8 8-24 7-16 10-24 3-8 8-24 6-16 8-24 1-8 1-24 0-16-2-24-2-8-9-24-6-15-12-24-5-8-10-16-6-8-12-16-6-8-13-16-7-9-15-19-8-10-16-19-8-10-16-19-8-9-16-17-8-8-16-14-8-6-24-8-16-3-32 0-16 4-24 6-8 3-24 8-16 5-24 8-8 3-24 7-16 4-32 7-16 3-24 4-8 1-24 0-16 0-24-1-8-1-24-4-16-3-32-7-16-3-24-6-8-2-24-6-16-5-24-7-8-2-24-7-16-4-28-7-12-3-24-6-12-3-28-7-16-5-24-8-8-2-21-8-13-6-22-14-9-8-14-16-5-8-10-19-5-11-11-24-6-13-12-21-5-8-14-16-8-8-20-14-12-6-20-8-8-3-24-6-16-2-32-2-16 0-32 1-16 1-27 3-11 2-24 6-13 3-26 8-13 4-24 10-11 7-19 16-8 9-10 18-2 8 0 18 2 10 10 22 8 11 16 19 8 8 16 14 8 6 16 11 8 6 20 13 13 7 24 13 12 6 20 10 8 5 18 10 9 6 20 14 10 8 16 16 6 8 12 23 6 15 8 24 2 9 6 25 5 16 8 24 3 8 10 20 6 13 14 24 8 11 16 20 7 8 16 16 8 7 16 13 8 6 16 11 8 6 16 12 8 5 22 12 14 8 24 13 10 5 18 8 8 3 24 8 16 5 30 8 15 3 24 4 10 1 26 1 16 0 27-1 11-1 24-3 13-2 29-5 16-3 31-6 15-3 24-4 9-1 25-1 16 0 24 1 8 1 24 9 16 7 24 14 8 8 14 17 6 9 10 17 3 8 6 24 3 16 2 32 0 16-4 30-4 15-8 24-4 10-8 18-4 8-12 20-8 12-16 22-8 10-16 18-8 9-16 16-8 8-16 14-8 7-16 13-8 6-16 12-8 6-18 13-11 8-22 16-11 8-20 16-10 8-18 16-8 8-14 16-7 8-12 16-4 8-9 24-5 16-6 24-1 8-1 20 0 13 1 24 1 12 5 28 3 16 6 27 4 11 10 24 6 13 11 21 5 8 11 16 7 8 23 24M1144 1184q15-16 26-24 10-8 20-12 10-3 26-4 16 0 30 4 13 4 24 9 10 5 18 11 8 5 22 16M1724 1184q-12-31-15-40-3-8-7-24-3-16-4-32-2-16 0-32 1-16 4-32 4-16 7-32 3-16 4-24 1-8 1-24 0-16-1-25-1-9-4-24-3-15-8-31-5-16-7-24-2-8-8-24-5-16-8-24-3-8-8-24-5-16-8-24-2-8-6-24-4-16-6-24-2-8-6-24-3-16-6-32-2-16-4-32-1-16-1-32 0-16 2-32 2-16 5-32 3-16 6-24 2-8 8-24 6-16 10-24 3-8 10-22 6-14 11-24 5-10 9-18 4-8 11-22 7-14 12-24 5-10 9-18 4-8 11-23 7-15 11-24 4-9 8-21 4-12 8-24 3-12 6-28 2-16 2-32 1-16-2-32-2-16-6-32-4-15-6-24-3-8-8-22-6-15-10-24-3-10-10-26M538 0q22 14 30 19 8 5 16 9 8 5 22 12 13 8 24 14 10 6 18 11 8 5 16 11 8 5 18 12 11 8 21 16 10 8 19 16 8 8 15 16 7 8 13 16 6 8 12 24 6 15 6 18 0 2-4 16-4 14-12 22-7 8-19 16-12 8-21 12-8 3-22 8-14 4-24 6-10 1-26 2-16 0-32-2-16-1-24-2-8-2-24-6-16-4-26-7-11-3-24-7-14-5-25-8-11-4-24-9-13-5-21-9-8-3-22-10-15-8-24-16-10-8-16-16-7-8-12-16-4-8-9-18-5-10-13-24-7-14-14-22-6-8-16-15-10-7-18-11-8-3-24-8-16-4-24-5-8-1-24-2-16-1-32-1-16 1-24 2-8 0-24 2-16 2-32 4-16 3-32 6-16 3-24 6-8 2-24 8-16 5-32 13M1301 0q15 16 21 25 6 9 12 24 7 15 10 23 2 8 5 24 3 16 5 32 2 16 3 32 1 16 1 32 1 16 2 32 0 16 0 24 0 8 0 24 1 16 2 32 0 16 0 32 1 16 1 32 0 16-1 32 0 16-1 28-1 13-3 24-2 12-8 28-5 16-10 24-4 8-9 16-5 8-12 16-7 9-15 18-8 8-16 16-8 7-16 14-9 8-18 16-8 8-16 16-9 8-16 16-8 8-15 16-7 9-15 19-8 10-16 20-8 10-16 19-8 9-16 17-8 8-16 15-8 6-16 10-8 4-24 4-16 1-24-4-8-4-16-12-8-9-14-20-6-12-8-20-3-8-4-24-2-16 0-30 2-14 5-24 3-10 8-22 5-11 11-24 7-12 11-20 4-8 9-23 6-15 8-24 2-9 2-25 0-16-2-25-2-9-8-24-5-15-9-23-4-8-11-19-6-11-14-24-8-13-12-21-5-8-9-16-4-8-10-24-6-16-7-32-1-16 5-32 6-16 11-24 5-8 10-16 6-8 13-18 7-9 15-20 8-11 16-22 7-12 12-20 6-8 11-16 5-8 11-18 6-9 14-22 8-13 14-22 6-10 12-18 6-8 19-24M2080 114q-16 20-18 33-3 13 0 22 2 9 18 34M0 220q16 14 24 20 8 6 16 12 8 6 18 13 11 7 23 15 12 8 21 14 10 7 18 14 8 6 16 14 8 7 16 18 8 10 13 19 5 9 9 17 4 8 11 23 7 15 12 24 5 9 11 17 5 8 12 16 7 8 15 16 8 8 18 16 10 8 21 16 11 8 20 14 10 7 18 12 8 5 16 10 8 4 24 12 16 8 24 12 8 3 19 8 11 4 24 8 13 4 29 8 16 3 24 4 8 1 24 2 16 1 32 0 16-1 24-2 8-1 24-2 16-2 32-4 16-1 32 0 16 2 24 4 8 2 21 10 13 8 20 16 7 8 11 16 4 8 7 24 3 16 1 32-1 16-3 24-2 8-9 24-8 16-14 24-5 8-12 16-6 8-14 16-7 8-16 16-9 8-20 16-11 8-20 14-8 6-16 11-8 5-16 10-8 5-20 13-13 8-24 16-11 8-20 15-8 7-16 15-8 9-14 18-6 8-10 16-4 8-8 24-3 16-4 32 0 16 2 32 2 16 4 32 3 16 5 24 2 8 7 24 4 16 8 24 3 8 10 20 8 11 16 20M1174 1184q26-14 34-16 8-2 20-1 12 1 24 5 12 3 29 12M1748 1184q-5-16-8-32-3-16-4-32-2-16 0-32 1-16 4-30 4-13 8-24 4-10 8-22 4-12 8-24 3-12 3-28 0-16-3-28-4-13-8-24-5-12-10-20-4-8-11-21-7-13-13-24-5-11-8-19-4-8-11-23-7-15-11-24-3-9-8-21-4-12-8-24-4-12-8-26-4-15-6-24-3-10-6-26-3-16-5-32-2-16-3-32 0-16 1-32 1-16 3-32 3-16 7-32 4-16 7-24 2-8 8-24 6-15 10-24 3-8 8-18 4-9 11-24 7-14 11-22 4-8 9-18 5-9 13-24 7-14 11-22 4-8 9-18 4-11 10-24 6-14 8-22 3-8 8-24 4-16 6-32 2-16 2-32-1-16-4-32-3-16-6-28-4-13-8-24-3-12-8-25-4-13-11-35M438 0q10 19 20 26 10 6 24 10 14 5 28 8 13 4 24 7 10 3 26 8 15 5 24 9 8 3 18 8 10 4 24 12 14 7 22 12 8 6 16 12 8 7 16 15 8 8 16 19 8 12 11 21 3 9 0 25-3 15-11 24-7 8-16 13-8 5-16 9-8 3-24 6-16 2-32 2-16-1-32-4-15-2-24-4-8-3-24-8-16-6-24-10-8-3-18-8-9-4-21-12-12-8-21-16-8-8-13-16-5-8-10-21-5-13-7-24-3-11-5-27-2-16-5-26-4-9-12-16-8-7-24-11-16-4-32-6-16-2-32-3-16 0-32 0-16 0-32 1-16 1-32 3-16 1-32 3-16 2-32 4-16 2-24 3-8 1-24 4-16 3-32 6-16 2-24 4-9 2-40 11M1268 0q22 16 30 24 7 8 12 16 6 8 12 22 6 13 9 24 3 10 6 26 3 16 5 32 1 16 2 24 0 8 0 24 1 16 2 32 0 16 0 32 0 16 0 32-1 16-1 32 0 16-1 30 0 15 0 24-1 10-2 26-2 16-6 32-3 16-6 25-2 9-10 24-7 15-12 23-6 8-14 16-7 8-16 16-8 8-18 16-10 8-19 15-9 7-17 13-8 6-16 13-8 7-16 15-8 8-16 17-8 9-16 19-8 10-16 19-8 9-16 15-8 6-16 9-8 3-16 2-8-1-16-17-8-16-4-32 3-16 8-26 4-10 12-24 8-14 12-22 5-8 8-16 4-9 8-24 3-16 2-32 0-16-3-30-3-13-7-24-3-10-8-20-4-10-11-24-7-14-11-22-5-8-10-16-4-8-12-24-7-16-10-24-3-8-6-24-4-16-3-32 1-16 6-32 5-16 9-24 3-8 8-17 4-9 12-24 8-15 12-23 4-8 8-16 5-8 12-20 8-13 15-24 7-12 13-20 5-8 10-16 6-8 14-16 7-8 28-24M2080 78q-16 7-26 12-9 6-18 14-8 8-14 22-6 13-6 24 0 10 2 18 3 8 8 17 6 9 14 19 8 9 16 16 8 8 24 22M0 255q16 12 24 18 8 6 16 12 8 6 16 13 9 6 19 14 10 8 18 16 8 8 15 16 7 8 14 16 6 9 14 22 8 14 14 24 5 10 10 18 5 8 11 16 6 8 13 16 8 8 17 16 9 8 19 16 11 8 24 16 12 8 20 13 8 5 16 10 8 5 19 11 11 6 24 13 13 7 21 11 8 4 18 9 11 5 24 11 14 6 22 8 8 3 24 8 16 5 30 8 13 2 24 4 10 1 26 2 16 0 32 0 16 0 32 0 16-1 32 0 16 2 32 7 15 5 24 11 8 7 14 16 6 10 8 18 3 8 3 24 0 16-2 24-2 8-9 22-6 14-14 24-7 10-14 18-8 8-17 16-9 8-17 14-8 5-16 10-8 6-16 11-9 5-23 13-14 8-23 14-10 5-18 10-8 5-16 10-9 6-19 14-10 8-18 16-8 8-15 16-6 8-13 22-7 13-10 24-3 10-5 26-1 16 0 32 1 16 2 32 2 16 4 32 1 16 2 24 0 8 1 24 1 16 2 48M1774 1184q-4-32-4-48 1-16 4-26 2-11 7-24 5-14 9-22 4-8 11-20 7-12 13-24 6-12 9-20 3-8 7-24 4-16 2-32-1-16-4-26-4-9-12-20-8-11-16-19-8-8-16-15-8-7-16-15-8-8-16-17-8-10-16-21-8-11-12-19-5-8-10-16-4-8-11-24-7-15-10-24-3-8-8-23-5-15-7-24-3-9-6-25-3-16-6-32-2-16-2-24-1-8-1-24 0-16 1-24 1-8 3-24 2-16 6-32 4-16 7-24 2-8 8-24 6-16 9-24 3-8 9-20 6-13 12-24 5-12 9-20 4-8 11-20 6-13 12-24 6-12 10-20 4-8 10-20 6-13 12-24 5-12 8-20 4-8 9-24 5-16 7-24 2-9 4-24 1-16 0-30-2-15-4-24-2-10-6-26-4-16-6-24-3-8-8-24-4-16-8-32M177 0q-17 4-33 7-16 3-32 5-16 3-24 4-8 1-24 4-16 2-32 4-16 2-32 4M2080 30q-16 2-32 5-16 3-32 7-16 4-24 7-8 3-22 9-13 6-24 12-10 6-18 10-8 4-24 4-16 1-24-7-8-8-14-19-7-10-10-18-3-8-12-40M1202 56q12-8 21-10 9-2 19 0 9 2 21 10 12 8 18 16 6 8 11 16 4 8 9 24 5 16 7 32 3 16 4 24 0 8 0 24 1 16 0 32 0 16 0 24 0 8-2 24-2 16-4 32-2 16-6 32-3 16-6 24-2 8-8 22-6 14-14 24-8 10-16 14-8 5-24 2-16-3-24-8-8-6-16-14-8-9-16-18-8-10-15-20-7-10-12-18-5-8-9-16-5-8-11-24-6-16-9-24-2-8-4-24-1-16 1-32 2-16 3-24 2-8 7-24 5-16 9-24 3-8 10-22 6-14 12-24 6-10 12-18 5-8 12-16 8-8 20-16zM0 315q16 15 24 23 8 9 16 19 8 10 14 19 5 8 9 16 4 8 11 22 6 15 10 24 5 10 9 18 4 8 11 17 8 9 17 16 9 7 24 15 15 7 23 10 8 3 22 8 15 6 24 10 10 3 20 8 11 4 24 10 14 6 22 10 8 3 21 10 13 6 24 12 11 5 19 9 8 4 22 11 14 6 24 10 10 5 18 8 9 4 24 10 16 6 24 8 8 3 24 8 16 5 27 8 11 2 24 6 13 3 25 8 13 4 24 12 10 8 14 16 3 8 0 20-2 13-10 24-7 12-16 20-8 7-16 13-8 6-16 11-8 6-16 11-8 5-20 13-13 8-24 16-12 7-20 12-8 6-16 12-8 5-16 12-8 6-16 14-8 7-16 16-8 9-16 21-8 12-13 23-5 10-8 21-3 11-5 24-2 13-3 29-1 16-2 32-1 16-3 32-3 16-5 24-2 8-9 22-8 13-16 22-8 8-16 14-8 6-16 10-8 5-24 12-16 7-20 8M1843 1184q3-32 8-48 5-16 8-24 3-8 8-18 5-11 11-24 5-14 8-22 3-8 8-24 5-16 8-25 2-9 4-24 3-15 4-31 2-16 2-32-1-16-4-32-3-16-6-24-3-8-8-16-6-9-15-16-9-8-24-16-15-7-23-10-8-3-20-8-12-6-24-14-12-7-20-14-8-6-16-15-8-9-14-18-6-9-10-17-5-8-10-21-6-13-10-24-3-11-6-27-4-16-6-24-1-8-2-24-1-16 0-32 0-16 1-26 1-11 3-24 3-14 7-30 4-16 7-24 2-8 8-24 7-16 10-24 4-8 9-19 5-11 11-24 7-13 12-21 4-8 9-17 5-9 13-23 8-13 14-22 6-10 12-18 5-8 10-16 5-8 12-18 8-11 16-22 8-10 16-18 8-8 16-14 8-5 22-2 14 2 24 8 10 6 18 12 8 7 16 14 8 6 16 12 8 7 16 14 9 6 20 14 10 8 20 16 11 8 22 16 10 8 26 21M2080 9q-32 1-48 2-16 1-32 2-16 1-32 1-16 0-32-4-16-3-25-10M1192 105q8-9 16-15 8-5 24-6 16 0 24 6 8 6 16 20 8 13 11 24 3 10 5 26 3 16 4 32 0 16-1 32-1 16-3 32-3 16-6 28-2 12-6 24-5 12-10 20-5 8-17 16-12 8-17 8-6 0-19-6-13-6-21-14-8-8-15-18-7-10-11-18-4-8-9-22-5-15-7-24-1-10 0-26 0-16 1-24 1-8 5-24 5-16 8-24 4-9 12-24 8-14 16-23zM0 350q14 18 19 26 5 8 9 17 4 9 9 24 5 15 8 29 3 14 5 24 2 10 8 26 6 16 14 23 8 7 16 10 8 3 24 5 16 3 32 5 16 2 26 3 9 2 24 5 14 3 30 8 16 5 24 8 8 3 20 8 13 5 24 10 12 5 20 9 8 4 22 11 15 7 24 12 10 5 18 9 8 4 22 11 15 7 24 11 10 5 18 9 8 4 24 11 15 8 24 13 8 5 16 11 8 5 16 18 8 12 8 14 0 2-7 17-7 15-15 23-7 8-16 16-10 8-18 14-8 6-16 12-8 6-16 12-8 6-16 12-8 6-18 14-9 8-18 16-9 8-16 16-8 8-14 16-7 8-14 20-8 12-13 24-5 12-8 25-3 13-5 24-1 11-3 27-2 16-4 32-2 16-5 27-2 11-8 24-5 13-10 21-5 8-13 16-8 8-19 16-11 8-22 14-10 5-18 8-8 3-24 8-16 6-29 10M1900 1184q-5-32-3-48 2-16 5-26 2-9 6-24 4-14 8-30 4-16 6-24 2-8 5-24 3-16 5-32 3-16 4-24 1-8 2-24 2-16 2-32 0-16-1-32-1-16-2-24-1-8-7-24-7-16-14-24-8-8-18-13-10-5-20-8-9-3-24-7-14-3-29-8-15-4-24-8-9-4-17-10-8-5-16-12-8-8-16-18-8-11-14-24-7-12-10-20-4-8-8-24-5-16-6-24-2-8-4-24-1-16-1-32 0-16 1-31 2-15 4-24 1-9 5-25 4-16 7-24 2-8 8-24 6-16 10-24 3-8 10-22 6-13 12-24 5-10 10-18 4-8 10-18 6-9 14-21 8-12 16-23 8-10 15-18 7-8 15-16 9-8 18-14 8-6 16-8 8-3 24-2 16 0 24 2 8 3 18 8 11 6 24 14 13 8 22 14 8 5 16 11 8 6 16 12 8 6 16 13 9 6 18 14 9 8 22 20M1212 152q8-8 18-8 9 0 16 8 6 8 10 24 3 16 2 32-1 16-6 31-4 15-12 23-8 8-22 1-15-7-18-15-4-8-6-24-3-16 0-32 3-16 7-24 4-8 11-16zM2080 545q-16 31-20 39-4 8-8 16-5 8-10 24-4 16 1 24 5 9 13 8 8 0 24-6M0 642q16-10 24-15 8-5 18-12 10-7 24-15 13-8 22-12 8-4 19-8 11-4 24-7 13-3 29-4 16-1 32 1 16 1 28 4 11 2 24 6 12 3 24 8 12 4 24 9 12 5 20 9 8 4 22 11 14 7 24 13 10 5 18 10 8 4 18 10 11 6 23 14 12 8 21 16 10 7 18 16 7 8 10 16 3 8 0 20-2 12-10 24-8 12-16 20-7 8-16 16-8 7-16 14-8 7-16 14-8 6-16 13-8 7-16 15-8 7-16 16-8 8-16 18-8 11-14 20-5 10-8 18-3 8-8 24-4 16-7 32-3 16-4 24-1 8-3 24-3 16-7 32-4 16-7 24-4 8-9 16-5 8-13 17-8 9-17 16-9 7-23 15-14 8-23 12-9 3-21 8-13 4-24 7-12 3-28 6-16 3-41 7M2029 1184q-29-5-43-10-14-6-23-14-9-8-13-16-4-8-6-24-3-16-2-32 1-16 3-32 2-16 5-32 2-16 3-24 1-8 3-24 3-16 4-32 2-16 4-32 2-16 3-27 1-11 2-24 1-13 3-29 1-16 2-32 0-16 0-32-1-16-4-25-2-9-18-14-16-5-32-5-16 1-32 2-16 0-32-1-16-1-26-3-10-2-24-8-14-6-22-12-8-6-16-15-8-9-14-20-7-11-10-19-4-8-9-24-5-16-7-24-1-8-2-24-1-16 0-32 0-16 1-26 1-10 3-24 3-14 8-30 4-16 7-24 3-8 9-22 6-15 10-24 5-10 9-18 4-8 11-20 8-13 16-24 7-12 14-20 6-8 14-16 7-8 16-16 9-8 18-14 10-6 18-8 8-3 24-3 16 0 24 2 8 2 22 9 14 6 24 12 10 5 18 10 8 6 16 12 8 6 17 13 9 7 17 15 9 8 16 16 8 8 22 28M1858 296q13-8 22-11 8-3 24-3 16 0 27 3 11 3 24 9 13 6 21 11 8 5 16 11 8 5 17 12 9 8 17 16 7 8 14 18 8 10 15 24 7 14 9 22 3 8 4 24 1 16-2 28-2 13-6 24-4 12-8 20-4 9-12 22-8 13-16 24-7 10-12 18-6 8-12 16-6 8-12 16-7 8-14 16-6 8-14 16-8 9-16 16-9 8-22 16-12 8-23 12-11 5-27 8-16 4-32 2-16-1-30-8-14-6-23-14-9-8-15-16-6-8-10-16-4-8-9-24-5-16-7-26-2-9-3-24-1-14 0-30 1-16 2-24 1-8 5-24 3-16 6-28 4-11 8-24 5-12 8-20 4-8 12-22 8-15 14-24 6-10 12-18 6-8 12-16 7-8 16-16 8-8 20-16zM0 709q16-11 24-17 8-6 16-13 8-7 17-15 9-8 18-16 9-8 19-16 10-8 22-16 12-7 20-10 8-4 24-8 16-4 32-4 16-1 32 1 16 2 32 7 16 4 24 7 8 3 21 9 13 6 24 12 11 6 19 10 8 5 16 10 9 6 20 14 11 8 20 16 8 8 14 16 5 8 7 24 2 16-1 25-4 9-12 19-8 11-16 20-8 8-16 16-8 7-16 14-8 7-16 14-8 8-16 16-8 8-16 18-8 9-16 21-8 12-12 21-4 8-8 20-4 13-6 24-3 12-6 28-2 16-4 32-3 16-5 24-2 8-7 24-6 16-10 24-5 8-12 16-6 8-14 16-9 8-22 16-12 8-21 12-9 4-19 8-11 4-24 8-14 3-30 6-16 3-30 4-14 2-24 2-10 1-26 0-15 0-16 0M2080 1166q-32-5-45-10-13-4-24-11-11-7-19-16-8-9-12-17-3-8-6-24-2-16-2-32 0-16 2-32 1-16 2-32 2-16 4-32 3-16 4-24 1-8 4-24 2-16 4-32 3-16 6-26 2-10 6-24 4-14 8-24 4-11 12-24 7-14 14-22 6-8 14-16 9-8 28-23M1872 344q15-8 24-9 8-1 17 0 9 1 24 7 15 6 23 12 8 6 16 14 8 9 15 20 7 12 9 20 3 8 3 24 0 16-2 24-2 8-9 24-8 16-13 24-5 8-11 16-6 8-13 16-7 8-15 16-7 8-16 16-9 8-20 16-11 8-22 13-10 5-26 7-16 3-31-4-15-8-21-16-6-8-10-16-4-8-7-24-3-16-3-32 0-16 2-32 3-16 5-24 2-8 9-24 6-16 10-24 4-8 9-16 5-8 13-18 8-9 16-16 8-7 24-14zM0 800q20-16 32-24 11-8 22-16 10-7 18-13 8-6 16-13 8-7 16-15 8-8 16-17 8-8 16-16 8-8 16-14 8-7 16-12 8-6 24-12 16-5 32-6 16 0 32 4 16 3 25 6 9 4 22 12 13 8 21 16 9 8 14 16 5 8 6 24 2 16-3 26-5 11-13 21-8 10-16 18-8 8-16 15-8 7-16 14-8 8-16 17-8 9-16 21-8 12-12 20-4 8-8 22-4 13-6 24-2 10-4 26-3 16-6 32-2 16-4 24-1 8-6 24-4 16-8 24-3 8-10 18-8 11-16 19-8 8-16 13-8 6-24 14-16 7-24 9-8 2-24 5-16 2-32 2-16 0-48-5M2080 1118q-24-14-32-22-8-8-12-16-5-8-10-24-4-16-5-32-1-16 0-32 1-16 3-32 2-16 5-31 3-15 5-24 3-9 8-24 6-15 10-24 5-9 10-17 5-8 18-24M1872 376q14-8 23-9 9-1 17 1 8 1 21 8 13 8 19 16 7 8 12 23 4 15 4 18 0 3-3 17-3 14-8 24-5 11-13 22-8 12-16 20-8 9-16 16-8 7-16 12-8 5-24 10-16 5-32-2-15-8-20-16-4-8-7-24-3-16-1-32 1-16 6-32 5-16 10-24 4-8 9-16 5-8 13-16 7-8 22-16zM0 844q16-15 24-22 9-6 22-14 14-8 24-14 10-5 18-10 8-4 18-10 9-6 18-14 10-8 18-16 7-8 13-16 6-8 13-16 8-9 17-16 9-8 24-14 15-6 31-6 16 1 28 6 12 6 20 14 8 8 10 24 2 16-4 26-6 10-14 18-8 8-16 15-8 7-16 14-8 7-16 15-8 8-16 20-8 13-12 24-4 12-7 28-3 16-4 24-1 9-3 24-1 16-2 32-2 16-5 32-3 16-5 24-3 8-10 23-8 15-16 24-7 9-16 15-8 7-16 11-8 4-24 9-16 5-24 6-8 2-24 2-16-1-24-3-8-2-24-8M2080 1086q-16-16-24-31-7-15-8-23-2-8-3-24-1-16 1-32 1-16 2-24 1-8 6-24 4-16 7-24 3-9 19-40M1862 446q6-14 16-20 10-7 22 0 13 6 11 22-2 16-9 24-6 8-18 13-12 5-20-5-8-9-8-15 0-6 6-19zM0 896q12-16 20-24 9-8 18-14 10-7 18-10 8-4 24-8 16-3 32 0 16 2 24 11 8 9 12 19 3 10 6 26 2 16 3 32 1 16 0 32-1 16-5 32-3 16-6 24-3 8-10 19-8 11-16 19-8 7-19 12-11 6-24 9-13 3-29 1-16-1-24-4-8-3-24-15' stroke-opacity='.48'/%3E%3Cpath d='M1424 796q-16 0-24 4-8 4-16 10-9 6-16 14-8 8-16 22-8 13-11 24-3 10-4 26-1 16 3 28 4 13 12 24 8 11 16 16 8 6 16 10 8 3 24 2 16 0 24-4 8-4 16-10 8-7 16-19 8-12 12-21 4-10 7-26 3-16 1-32-1-16-6-30-6-14-14-23-8-9-16-13-8-3-24-2zM1486 0q-13 32-15 40-2 8-5 24-3 16-6 32-2 16-3 28-1 13-1 24-1 12 0 28 0 16 0 24 1 8 3 24 2 16 5 32 4 16 6 24 3 8 10 24 6 16 11 24 5 8 11 16 6 8 16 16 11 8 22 10 12 2 20 0 8-2 20-10 13-8 22-16 9-8 16-16 6-8 12-16 6-8 12-18 6-9 13-24 7-14 9-22 3-8 7-24 4-16 5-32 1-16-2-32-2-16-6-30-4-13-9-24-5-10-10-18-5-8-11-16-6-9-14-18-8-9-16-16-8-7-18-14-9-8-35-24M1480 657q-8-2-16-1-8 0-24 5-16 5-24 9-8 4-20 11-12 7-24 15-11 8-20 15-8 7-16 14-8 7-16 15-8 9-16 18-8 9-14 18-6 8-11 16-5 8-10 16-5 9-12 24-7 16-9 24-3 8-7 24-4 16-5 32 0 16 2 32 3 16 6 24 4 9 12 22 8 12 16 21 8 9 16 16 8 7 16 13 8 7 16 12 8 6 19 13 11 7 24 15 13 7 21 12 8 4 17 8 9 4 24 10 15 7 23 10 8 2 18 1 9-1 18-9 9-8 14-16 6-9 14-24 7-16 11-24 4-8 9-18 4-11 10-24 5-14 8-22 3-8 8-24 5-16 8-26 2-9 4-24 3-14 4-30 0-16 0-32-1-16-4-31-2-15-4-24-2-9-7-25-5-16-8-24-3-8-9-22-6-14-12-24-7-10-14-18-7-8-18-14-10-7-18-9zM973 1184q14-16 19-24 5-8 10-24 5-16 6-24 0-8 0-16-1-8-5-24-4-16-8-24-4-8-11-20-8-12-16-22-8-10-16-18-8-8-16-16-8-7-16-12-8-6-17-11-9-5-24-9-15-5-31-4-16 1-26 4-10 4-24 12-13 8-22 16-8 7-15 16-7 8-11 16-5 8-10 22-4 14-5 24-1 10 0 18 1 8 7 24 5 16 10 24 4 8 10 16 6 8 14 16 8 8 18 16 9 8 34 24M680 0q20 16 30 24 10 7 18 13 8 6 16 11 8 6 16 11 8 5 20 13 13 8 24 15 12 7 20 11 8 4 20 9 11 5 24 9 12 5 28 8 16 2 32 2 16-1 32-6 16-4 24-8 8-3 18-10 9-6 18-14 10-8 18-16 7-8 14-16 6-8 13-18 7-11 15-24 8-13 9-14M1365 0q11 25 15 36 3 12 6 28 3 16 4 32 2 16 2 24 1 8 2 24 0 16 0 32 1 16 2 32 1 16 2 32 1 16 2 32 2 16 4 32 2 16 4 24 1 8 4 24 2 16 4 32 3 16 5 32 2 16 3 32 0 16-2 32-3 16-8 32-6 15-11 24-5 8-11 16-5 8-12 16-6 8-14 16-8 8-16 16-8 8-17 16-9 8-17 16-9 8-18 16-8 8-16 16-8 8-16 16-7 8-14 16-7 8-14 16-6 8-14 19-8 11-16 23-8 11-14 20-7 10-12 18-6 8-11 16-5 8-12 18-7 10-15 20-8 11-16 20-8 8-16 14-8 5-24 7-16 2-26-3-11-4-23-12-12-8-21-16-9-8-16-16-8-8-15-16-7-8-13-16-7-8-14-16-6-8-12-16-6-8-13-18-7-9-15-19-8-10-16-19-8-8-16-13-8-5-18-4-11 1-22 9-10 8-17 16-7 8-14 16-7 8-13 16-7 8-14 16-7 8-14 16-8 9-16 18-8 8-16 16-8 8-16 16-8 7-16 14-9 8-18 16-10 8-19 16-9 8-18 16-9 8-17 16-7 8-14 16-7 8-12 16-6 8-14 24-7 16-9 24-2 8-3 24-1 16 1 32 2 16 4 24 2 8 9 24 6 15 11 24 5 8 11 16 6 8 14 16 7 8 23 24M384 301q-16 2-24 4-8 2-22 9-15 6-24 14-10 8-16 16-5 8-8 16-4 8-6 24-2 16 1 30 3 15 7 24 4 10 10 18 5 8 12 16 7 8 16 16 9 8 20 16 11 8 22 14 12 7 20 10 8 4 24 9 16 5 24 7 8 1 24 2 16 2 32 1 16-1 24-3 8-1 24-6 16-5 24-8 8-3 24-10 16-7 24-11 8-4 17-9 9-4 24-12 15-7 23-10 8-4 24-8 16-4 32-4 16 0 32 4 16 4 24 8 8 4 22 11 15 7 24 9 10 2 14-8 5-10 0-22-4-11-12-21-8-10-16-17-8-6-16-11-8-5-24-10-16-5-24-7-8-2-24-6-16-3-30-8-13-4-24-8-10-3-20-8-11-4-24-10-14-5-22-8-8-4-24-10-16-7-24-10-8-3-24-8-15-6-24-8-8-3-24-7-16-4-24-5-8-2-24-4-16-2-32-2-16-1-32 1zM1098 1184q9-16 16-28 6-11 14-22 8-12 16-20 8-8 16-12 8-5 24-7 16-2 32 2 16 4 24 7 8 3 22 10 13 6 24 12 10 6 18 12 8 5 16 12 8 6 16 14 8 8 18 20M1679 1184q-15-26-21-37-6-11-10-19-3-8-7-24-4-16-5-32 0-16 2-32 2-16 5-32 3-16 5-24 2-8 5-24 3-16 4-32 1-16 1-32 0-16-2-32-2-16-5-32-3-16-5-24-1-8-5-24-4-16-7-26-2-10-6-24-3-14-7-30-4-16-6-24-2-8-5-24-3-16-6-32-2-16-3-28-1-11-1-24-1-12 0-20 0-8 2-24 3-16 8-32 5-16 8-24 4-8 9-19 5-11 11-24 7-13 12-21 4-8 9-17 5-9 13-23 8-15 12-24 5-8 10-16 4-8 11-23 7-15 11-24 4-9 8-19 4-11 8-24 4-14 7-30 3-16 3-32 1-16 0-32-2-16-6-32-4-16-7-24-3-8-9-24-7-16-11-24-4-8-9-17-4-9-12-23M281 0q-25 6-41 9-16 3-28 5-12 2-24 4-12 2-28 4-16 3-32 6-16 2-24 4-8 1-24 4-16 2-32 4-16 3-30 6-15 2-18 3M1212 20q13-4 20-4 6 0 19 4 13 4 21 10 8 5 16 14 8 9 16 22 7 14 10 22 3 8 6 24 4 16 6 32 2 15 2 24 1 8 2 24 0 16 0 32 0 16 0 32-1 16-2 30 0 13 0 24-1 10-3 26-2 16-4 32-2 16-5 32-4 16-6 24-3 8-8 20-6 12-14 23-8 11-16 18-8 7-16 11-8 5-24 7-16 2-24-3-8-4-16-14-8-9-16-24-8-14-12-22-5-8-10-16-4-8-11-20-7-12-14-24-7-12-11-20-5-8-10-16-4-9-10-24-7-16-10-24-2-8-4-24-2-16 0-32 1-16 2-24 2-8 8-24 5-16 8-24 4-8 11-24 7-15 11-24 5-8 10-16 4-8 11-20 7-11 15-22 8-11 16-19 8-8 16-13 8-6 20-10zM2080 52q-32 9-40 12-8 4-20 10-12 6-22 14-9 8-16 16-6 8-10 24-4 16 2 32 5 16 10 24 6 8 13 16 7 8 15 16 9 8 18 16 9 8 19 16 10 8 20 16 10 8 11 8M522 117q10-5 24-5 14-1 22 0 8 1 24 8 16 6 24 12 8 5 16 14 8 10 10 20 2 10-2 18-4 8-18 14-14 7-30 7-16 0-32-5-16-5-24-10-8-4-16-11-8-7-14-21-6-14 0-25 6-11 16-16zM0 285q16 12 24 19 8 7 16 14 8 7 16 15 8 8 16 17 8 10 16 22 8 11 13 20 5 8 9 16 4 8 11 20 7 11 15 21 8 10 16 17 8 8 16 14 8 6 16 11 8 5 22 13 14 8 24 14 10 5 18 9 8 4 20 11 13 6 24 12 12 6 20 10 8 4 20 10 11 6 24 12 12 6 20 10 8 3 24 10 16 6 24 9 8 3 24 7 16 5 24 6 8 2 24 4 16 3 32 4 16 2 32 4 16 1 24 2 9 2 24 8 16 6 24 13 8 7 12 18 5 11 4 27-2 16-6 24-3 8-10 18-8 11-16 19-8 8-16 15-8 6-18 13-10 7-24 15-13 8-22 12-8 5-16 10-8 5-20 12-11 6-23 14-12 8-21 14-8 7-16 14-8 7-16 16-8 9-15 18-7 10-11 18-4 8-8 24-5 16-6 24-1 8-1 24 0 16 0 32 0 16 0 32 0 16-3 32-2 16-7 28-5 13-13 24-8 10-16 16-8 7-17 12M1805 1184q0-32 1-40 2-9 8-24 5-16 8-24 4-8 11-20 7-13 13-24 6-12 10-20 4-8 10-24 5-16 7-24 2-8 4-24 2-16 1-32-1-16-4-26-2-10-10-24-8-14-16-22-8-7-16-12-8-5-16-10-8-5-18-12-11-6-22-14-10-8-18-16-8-8-14-16-7-8-12-16-6-8-13-21-7-13-11-24-5-11-8-20-4-9-8-24-4-15-7-31-3-16-4-24-1-8-2-24-1-16-1-32 1-16 2-24 1-8 4-24 3-16 7-32 4-16 7-24 3-8 8-22 6-15 10-24 4-10 8-18 4-8 12-24 8-16 12-24 4-8 8-16 5-8 12-22 8-14 14-24 5-10 10-18 4-8 10-20 6-12 12-24 6-12 10-20 3-8 8-24 5-16 6-32 0-16-2-32-3-16-8-30-4-15-7-24-3-10-7-26-4-16-7-32M1850 328q10-8 24-14 14-6 30-6 16 0 32 5 16 5 24 9 8 5 16 11 8 6 16 13 8 7 16 16 8 10 16 24 7 14 9 22 2 8 3 24 0 16-2 24-2 9-8 24-6 16-11 24-5 8-10 16-5 8-13 18-8 11-16 20-8 10-16 19-8 9-16 17-8 9-16 16-8 7-16 13-8 6-18 11-11 6-24 10-14 4-30 3-16-1-24-5-8-3-17-10-9-8-16-19-7-11-11-24-5-13-8-29-2-16-2-32 0-16 2-32 2-16 6-32 4-16 7-24 3-8 9-22 6-15 12-24 5-10 10-18 5-8 11-16 6-8 13-16 8-9 18-16zM0 757q16-12 24-18 8-6 16-13 9-6 18-14 10-8 18-16 9-8 17-16 8-8 17-16 8-8 18-16 10-8 21-14 11-7 19-10 8-3 24-6 16-2 32-1 16 1 30 4 13 3 24 7 10 4 20 8 9 4 22 12 14 8 23 14 9 7 17 15 8 8 14 17 7 10 10 18 2 8 1 17-1 9-9 24-8 15-15 23-7 8-15 16-8 8-17 16-9 8-17 16-8 7-16 16-8 8-14 16-6 8-12 16-5 8-10 18-4 10-8 24-5 14-8 30-3 16-4 24-2 8-4 24-3 16-6 32-4 16-7 24-3 8-9 19-6 11-14 21-8 9-16 16-8 6-16 12-8 5-24 12-16 7-24 10-8 2-24 5-16 3-32 5-16 1-32 1-16 0-32-2M2080 1144q-24-8-36-15-12-7-20-15-8-8-13-17-5-9-8-19-3-11-5-24-1-14-1-30 0-16 1-32 2-16 3-24 1-8 3-24 3-16 6-32 3-16 5-24 2-8 7-24 5-16 8-24 4-8 11-20 7-13 15-24 8-10 24-26' stroke-width='1.6'/%3E%3C/g%3E%3C/svg%3E");
+  mask-size: 100% 100%, cover;
+  mask-position: center;
+  mask-composite: intersect;
+}
+/* the mountains start exactly at the sidebar edge (left: auto on a fixed element is
+   the left edge of .content), and the first ridge point matches the last one in the sidebar */
+body.alpenglow .App:not(.consoleMode, :has(.gameConfigContainer)) .content::before,
+body.alpenglow .App:not(.consoleMode, :has(.gameConfigContainer)) .content::after {
+  inset: auto auto 0 auto;
+  width: 100vw;
+}
+/* back mountains, in the sidebar mountain color near the edge */
+body.alpenglow .App:not(.consoleMode, :has(.gameConfigContainer)) .content::after {
+  height: calc(var(--scene) + 70px);
+  background: linear-gradient(
+    90deg,
+    color-mix(in oklab, var(--x-accent) 24%, var(--x-bg)),
+    color-mix(in oklab, var(--x-accent) 17%, var(--x-bg)) 700px
+  );
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 760 340' preserveAspectRatio='none'%3E%3Cpath d='M0 34L30 8 84 58 124 36 186 74 262 22 324 66 372 44 430 86 512 30 566 64 616 42 690 82 760 34V340H0z'/%3E%3C/svg%3E") 0 0 / 760px 100% repeat-x;
+}
+/* front mountains */
+body.alpenglow .App:not(.consoleMode, :has(.gameConfigContainer)) .content::before {
+  z-index: -1;
+  height: var(--scene);
+  background: linear-gradient(var(--x-surface), var(--x-base) 60%);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 760 280' preserveAspectRatio='none'%3E%3Cpath d='M0 42L28 58 96 22 158 60 232 30 300 66 372 24 446 58 524 16 598 54 664 28 722 20 760 42V280H0z'/%3E%3C/svg%3E") 0 0 / 760px 100% repeat-x;
+}
+/* in a short window only the lines stay */
+@media (max-height: 780px) {
+  body.alpenglow .App:not(.consoleMode, :has(.gameConfigContainer)) {
+    --page-bg: var(--gradient-body-background);
+    --lines-to: calc(100% + 290px);
+  }
+  body.alpenglow .App:not(.consoleMode, :has(.gameConfigContainer)) .content::after,
+  body.alpenglow .App:not(.consoleMode, :has(.gameConfigContainer)) .content::before {
+    display: none;
+  }
+}
+
+/* Deals: titles and prices sit directly on the background, the shadow separates them from the lines */
+body.alpenglow .discountCard__info {
+  text-shadow: 0 0 6px var(--x-bg), 0 0 3px var(--x-bg), 0 0 2px var(--x-bg);
+}
+
+/* Settings: cards and fields in palette colors, background shared with the other screens */
+/* sticky bars use the page background, so they do not show up as rectangles */
+body.alpenglow .Settings .headerTitle,
+body.alpenglow .Settings .settingsSearchRow,
+body.alpenglow .Settings .settingsTabs {
+  background: var(--page-bg);
+}
+
+/* centered layout, content above the landscape */
+body.alpenglow .Settings .settingsWrapper {
+  --settings-nav-width: 252px;
+  --settings-pane-width: 960px;
+  position: relative;
+  z-index: 1;
+  margin-inline: auto;
+}
+body.alpenglow .Settings .PageHeader__title {
+  font-weight: 600;
+}
+
+/* text and field colors, also in the settings dialog of a single game */
+body.alpenglow .discountsScreen {
+  --input-background: color-mix(in oklab, var(--x-base) 60%, var(--x-bg));
+  --field-radius: 11px;
+}
+body.alpenglow :is(.Settings, .settingsDialogContent) {
+  --on-panel: var(--x-fg);
+  --on-panel-muted: var(--x-fg-dim);
+  --panel-background: var(--x-surface);
+  --panel-divider: var(--x-border);
+  --field-label-color: var(--x-fg-dim);
+  --input-background: color-mix(in oklab, var(--x-base) 60%, var(--x-bg));
+  --field-background: var(--input-background);
+  --field-border: var(--x-border);
+  --field-radius: 11px;
+  /* buttons, tabs and sliders use the accent instead of the beta 3 grey */
+  --navbar-accent: var(--x-accent);
+  --ink-on-accent: var(--text-tertiary);
+  --role-brand: var(--x-accent);
+  --bg-brand: var(--x-accent);
+  --bg-brand-subtle: var(--x-accent-soft);
+  --text-brand: var(--x-accent-text);
+  --text-on-brand: var(--text-tertiary);
+  --bg-surface-raised: var(--x-raised);
+}
+
+/* in a narrow window the tabs move to the top and are sticky too */
+@media screen and (max-width: 1100px) {
+  body.alpenglow .Settings .settingsSidebar {
+    background: var(--page-bg);
+  }
+}
+
+/* Tabs on the left */
+body.alpenglow .Settings .NavList.settingsNav {
+  padding: 8px;
+  border: 1px solid var(--x-border);
+  border-radius: 18px;
+  background: var(--x-surface);
+}
+body.alpenglow .settingsNav .NavList__item {
+  padding-inline: 12px;
+  border-radius: 12px;
+}
+body.alpenglow .settingsNav .NavList__label {
+  white-space: nowrap;
+}
+body.alpenglow .settingsNav .NavList__item:hover {
+  background-color: color-mix(in oklab, var(--x-raised) 70%, transparent);
+}
+body.alpenglow .settingsNav .NavList__item--active,
+body.alpenglow .settingsNav .NavList__item--active:hover {
+  background-color: var(--x-accent-soft);
+}
+body.alpenglow .settingsNav .NavList__item--active .NavList__glyph {
+  color: var(--x-accent-text);
+}
+body.alpenglow .settingsNav .NavList__item:not(.NavList__item--active) .NavList__chevron {
+  opacity: 0;
+}
+
+/* Cards */
+body.alpenglow :is(.Settings, .settingsDialogContent) .SettingsCard {
+  padding: 22px 24px;
+  border: 1px solid var(--x-border);
+  border-radius: 16px;
+  background: var(--x-surface);
+}
+body.alpenglow .SettingsCard__icon {
+  box-sizing: content-box;
+  padding: 8px;
+  border-radius: 10px;
+  background: var(--x-accent-soft);
+  color: var(--x-accent-text);
+}
+body.alpenglow .SettingsCard__title {
+  font-size: 19px;
+  font-weight: 600;
+}
+
+body.alpenglow .Settings .SpecCard {
+  border: 1px solid var(--x-border);
+  border-radius: 16px;
+}
+body.alpenglow .Settings .Alert,
+body.alpenglow .Settings .customCSSWarning {
+  border-radius: 12px;
+}
+body.alpenglow .Settings .logs-wrapper .setting.log-box {
+  border: 1px solid var(--x-border);
+  border-radius: 11px;
+  background: var(--x-base);
+}
+body.alpenglow .Settings .customCSSArea {
+  border: 1px solid var(--x-border);
+  border-radius: 11px;
+  box-shadow: none;
+}
+
+/* Selects look like text fields */
+body.alpenglow :is(.Settings, .settingsDialogContent, .discountsScreen) .selectFieldWrapper .MuiOutlinedInput-root {
+  border-color: var(--x-border);
+  background-color: var(--input-background);
+  background-image: linear-gradient(45deg, transparent 50%, var(--x-fg-dim) 50%),
+    linear-gradient(135deg, var(--x-fg-dim) 50%, transparent 50%);
+  background-size: 5px 5px;
+}
+body.alpenglow :is(.Settings, .settingsDialogContent, .discountsScreen) .selectFieldWrapper .MuiOutlinedInput-root:hover {
+  border-color: var(--x-muted);
+}
+body.alpenglow :is(.Settings, .settingsDialogContent, .discountsScreen) .selectFieldWrapper .MuiOutlinedInput-root.Mui-focused {
+  border-color: var(--x-accent);
+}
+
+/* Toggles */
+body.alpenglow .ToggleSwitch {
+  --navbar-accent: var(--x-accent);
+  --ink-on-accent: var(--text-tertiary);
+}
+body.alpenglow .ToggleSwitch__input:not(:checked, :indeterminate) + .ToggleSwitch__track {
+  border-color: color-mix(in oklab, var(--x-fg-dim) 55%, var(--x-border));
+  background: var(--x-raised);
+}
+body.alpenglow .ToggleSwitch__input:not(:checked, :indeterminate) + .ToggleSwitch__track .ToggleSwitch__thumb {
+  background: var(--x-fg-dim);
+}
+
+/* Game cards: rounded corners, shadow and an accent glow on hover */
+body.alpenglow .gameCard {
+  border-radius: var(--x-radius);
+  border: 1px solid var(--x-border);
+  box-shadow: 0 8px 24px -8px #00000099;
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+}
+
+body.alpenglow .gameCard:hover,
+body.alpenglow .gameCard:focus-within {
+  transform: translateY(-4px) scale(1.03);
+  border-color: color-mix(in oklab, var(--x-accent) 60%, transparent);
+  box-shadow: 0 14px 32px -10px #000000cc, 0 0 22px -4px var(--x-glow);
+  outline: none;
+}
+
+body.alpenglow .gameCard > .icons {
+  border-top: 1px solid var(--x-border);
+}
+
+body.alpenglow .gameCard .store-icon {
+  background: color-mix(in oklab, var(--x-base) 75%, transparent);
+  backdrop-filter: blur(6px);
+}
+
+/* Search bar and dropdowns */
+body.alpenglow .SearchBar,
+body.alpenglow .Header .FormControl {
+  border-radius: var(--x-radius);
+}
+
+body.alpenglow .SearchBar:focus-within {
+  box-shadow: 0 0 0 3px var(--x-accent-soft);
+}
+
+/* Buttons */
+body.alpenglow .button {
+  border-radius: 10px;
+}
+
+/* Dialogs */
+body.alpenglow .Dialog__element {
+  border-radius: 16px;
+  box-shadow: 0 24px 60px -12px #000000d0;
+}
+body.alpenglow .MuiDialog-paper {
+  border-radius: 16px;
+  border: 1px solid var(--modal-border);
+  box-shadow: 0 24px 60px -12px #000000d0;
+}
+body.alpenglow .Dialog__element::backdrop {
+  background: color-mix(in oklab, var(--x-base) 70%, transparent);
+  backdrop-filter: blur(4px);
+}
+
+/* Scrollbar */
+body.alpenglow ::-webkit-scrollbar-thumb {
+  background: var(--x-border);
+}
+body.alpenglow ::-webkit-scrollbar-thumb:hover {
+  background: var(--x-accent);
+}
+
+/* Text selection */
+body.alpenglow ::selection {
+  background: color-mix(in oklab, var(--x-accent) 40%, transparent);
+  color: var(--x-fg);
+}
+
+/* like the store badge, only shown on hover, unless there is a sync issue */
+.gameCard .cloud-sync-icon:not(:has(.cloudSyncStatusDot)) {
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.gameCardWrapper:hover .gameCard .cloud-sync-icon,
+.gameCard:focus-within .cloud-sync-icon {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .gameCard .cloud-sync-icon:not(:has(.cloudSyncStatusDot)) {
+    opacity: 1;
+  }
+}
