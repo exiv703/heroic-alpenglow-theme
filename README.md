@@ -60,8 +60,8 @@ The bar and the wallpapers in these screenshots are from my desktop and are not 
 1. Get the file:
 
    ```bash
-   git clone https://github.com/exiv703/heroic-alpenglow.git
-   cd heroic-alpenglow
+   git clone https://github.com/exiv703/heroic-alpenglow-theme.git
+   cd heroic-alpenglow-theme
    mkdir -p ~/.config/heroic/themes
    cp alpenglow.css ~/.config/heroic/themes/
    ```
@@ -76,8 +76,8 @@ You need pywal with a palette already generated, so run `wal -i /path/to/wallpap
 1. Copy the template, render it and link the result into the themes folder:
 
    ```bash
-   git clone https://github.com/exiv703/heroic-alpenglow.git
-   cd heroic-alpenglow
+   git clone https://github.com/exiv703/heroic-alpenglow-theme.git
+   cd heroic-alpenglow-theme
    mkdir -p ~/.config/wal/templates ~/.config/heroic/themes
    cp templates/alpenglow-wal.css ~/.config/wal/templates/
    wal -R -n
